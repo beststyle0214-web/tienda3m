@@ -4,7 +4,7 @@
 //  - Firestore/Auth NO pasan por aquí: su propio caché guarda los datos.
 // IMPORTANTE: solo borra copias que empiecen por "t3m-" para no tocar las del gestor Punto 3 M.
 // Al cambiar archivos de la app, sube VERSION.
-const VERSION = 't3m-v2';
+const VERSION = 't3m-v4';
 const ARCHIVOS = ['./', 'index.html', 'app.js', 'estilos.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 const CDN_URLS = [
   'https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js',
@@ -80,6 +80,30 @@ self.addEventListener('notificationclick', (e) => {
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((lista) => {
       for (const c of lista) if ('focus' in c) return c.focus();
       return self.clients.openWindow('./');
+    }),
+  );
+});
+
+// Aviso que llega del servidor aunque la app esté cerrada (pedido nuevo / cancelado).
+self.addEventListener('push', (e) => {
+  let d = {};
+  try {
+    d = e.data ? e.data.json() : {};
+  } catch (err) {}
+  const titulo = d.titulo || '🆕 Pedido nuevo';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((lista) => {
+      // Si la app está a la vista, ella misma ya avisa con sonido: no duplicar.
+      if (lista.some((c) => c.visibilityState === 'visible')) return;
+      return self.registration.showNotification(titulo, {
+        body: d.cuerpo || '',
+        icon: 'icon-192.png',
+        badge: 'icon-192.png',
+        tag: d.tag || 'pedido',
+        renotify: true,
+        vibrate: [250, 100, 250, 100, 400],
+        requireInteraction: true,
+      });
     }),
   );
 });
