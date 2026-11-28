@@ -1,0 +1,74 @@
+// Service worker de Tienda 3M: la tienda abre aunque no haya internet.
+//  - Archivos propios: primero la red (para recibir actualizaciones) y, si no hay, la copia guardada.
+//  - Librerías de Firebase: copia guardada primero y se renueva en segundo plano.
+//  - Firestore/Auth NO pasan por aquí: su propio caché guarda los datos.
+// IMPORTANTE: solo borra copias que empiecen por "t3m-" para no tocar las del gestor Punto 3 M.
+// Al cambiar archivos de la app, sube VERSION.
+const VERSION = 't3m-v1';
+const ARCHIVOS = ['./', 'index.html', 'app.js', 'estilos.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CDN_URLS = [
+  'https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js',
+  'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js',
+  'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js',
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches
+      .open(VERSION)
+      .then(async (c) => {
+        await c.addAll(ARCHIVOS);
+        await Promise.all(CDN_URLS.map((u) => c.add(new Request(u, { mode: 'no-cors' })).catch(() => {})));
+      })
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches
+      .keys()
+      .then((claves) => Promise.all(claves.filter((k) => k.startsWith('t3m-') && k !== VERSION).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (url.origin === self.location.origin) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copia = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, copia));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())),
+        ),
+    );
+    return;
+  }
+
+  if (url.hostname === 'www.gstatic.com') {
+    e.respondWith(
+      caches.match(req).then((guardado) => {
+        const red = fetch(req)
+          .then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              const copia = res.clone();
+              caches.open(VERSION).then((c) => c.put(req, copia));
+            }
+            return res;
+          })
+          .catch(() => guardado || Response.error());
+        return guardado || red;
+      }),
+    );
+  }
+});

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#16a34a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Punto 3 M - Tienda</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <div class="cab-fila">
+      <div class="marca"><h1 id="marca-nombre">🛒 Punto 3 M</h1><span class="estado" id="estado-tienda">●</span></div>
+      <span class="tasa" id="tasa"></span>
+    </div>
+    <input class="buscador" id="buscar" type="search" placeholder="Buscar productos, bebidas, aseo…" autocomplete="off">
+  </header>
+  <div id="avisos"></div>
+
+  <main>
+    <section id="v-tienda" class="vista activa">
+      <div class="categorias" id="categorias"></div>
+      <div class="fidelidad" id="fidelidad"></div>
+      <div class="rejilla" id="rejilla"></div>
+    </section>
+
+    <section id="v-rifa" class="vista"></section>
+
+    <section id="v-pedir" class="vista">
+      <div class="seccion"><div class="panel">
+        <h2>💡 ¿Qué producto te gustaría ver aquí?</h2>
+        <p class="desc">Dinos qué te hace falta y haremos lo posible por traerlo en el próximo surtido. Si dejas tu teléfono, te avisamos cuando llegue.</p>
+        <div class="grupo"><label>Producto que buscas *</label><input id="sug-producto" maxlength="80" placeholder="Ej: leche en polvo, café, detergente…"></div>
+        <div class="grupo"><label>Marca o detalles (opcional)</label><input id="sug-detalle" maxlength="160" placeholder="Ej: paquete de 1 kg"></div>
+        <div class="grupo"><label>Tu teléfono (opcional)</label><input id="sug-tel" type="tel" inputmode="tel" placeholder="Ej: 5xxxxxxx"></div>
+        <button class="btn" id="sug-enviar" data-a="sugerir">📩 Enviar sugerencia</button>
+      </div></div>
+    </section>
+
+    <section id="v-opciones" class="vista"></section>
+    <section id="v-dueno" class="vista"></section>
+  </main>
+
+  <div class="barra-carrito oculto" id="barra-carrito" data-a="carrito">
+    <span>🛍️ Ver carrito (<span id="barra-cant">0</span>)</span><span id="barra-total"></span>
+  </div>
+
+  <nav class="nav" id="nav">
+    <button class="activa" data-a="nav" data-v="tienda"><span class="ico">🏪</span>Tienda</button>
+    <button data-a="nav" data-v="rifa"><span class="ico">🎁</span>Rifa</button>
+    <button data-a="nav" data-v="pedir"><span class="ico">💡</span>Pedir</button>
+    <button data-a="nav" data-v="opciones"><span class="ico">⚙️</span>Opciones</button>
+    <button data-a="nav" data-v="dueno" id="nav-dueno" class="oculto"><span class="ico">🛠️</span>Dueño<span class="insignia oculto" id="nav-insignia">0</span></button>
+  </nav>
+
+  <div class="capa oculto" id="hoja"><div class="hoja" id="hoja-cuerpo"></div></div>
+  <div class="capa capa-dialogo oculto" id="dialogo"><div class="dialogo" id="dialogo-cuerpo"></div></div>
+  <div class="toast oculto" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
