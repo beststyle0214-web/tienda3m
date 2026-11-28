@@ -4,8 +4,8 @@
 //  - Firestore/Auth NO pasan por aquí: su propio caché guarda los datos.
 // IMPORTANTE: solo borra copias que empiecen por "t3m-" para no tocar las del gestor Punto 3 M.
 // Al cambiar archivos de la app, sube VERSION.
-const VERSION = 't3m-v1';
-const ARCHIVOS = ['./', 'index.html', 'app.js', 'estilos.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const VERSION = 't3m-v2';
+const ARCHIVOS = ['./', 'index.html', 'app.js', 'estilos.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 const CDN_URLS = [
   'https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js',
   'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js',
@@ -71,4 +71,15 @@ self.addEventListener('fetch', (e) => {
       }),
     );
   }
+});
+
+// Al tocar un aviso de pedido: abre la app (o la trae al frente).
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((lista) => {
+      for (const c of lista) if ('focus' in c) return c.focus();
+      return self.clients.openWindow('./');
+    }),
+  );
 });
