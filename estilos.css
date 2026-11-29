@@ -178,7 +178,62 @@ body.ahorro .tarjeta { padding-top: 32px; }
 .fila-zona input { padding: 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--input); }
 .fila-zona button { border: 1px solid var(--border); background: var(--bg); border-radius: 8px; color: var(--danger); font-weight: 800; }
 .pantalla-estado { padding: 30px 20px; text-align: center; color: var(--muted); }
-@media print { .nav, .barra-carrito, header { display: none; } }
+@media print { .nav, header { display: none; } }
 
 .barra-sellos { height: 10px; border-radius: 6px; background: var(--border); margin-top: 8px; overflow: hidden; }
 .barra-sellos > div { height: 100%; background: var(--accent); border-radius: 6px; transition: width .3s; }
+
+/* iconos */
+.svg-i { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.nav .ico .svg-i { width: 22px; height: 22px; vertical-align: middle; }
+.caja-img .svg-i { width: 38px; height: 38px; stroke-width: 1.5; color: var(--muted); }
+.btn .svg-i, .chip .svg-i, .enlace .svg-i { margin-right: 4px; }
+.etiqueta .svg-i { width: 1em; height: 1em; margin-right: 2px; }
+
+/* cabecera: carrito arriba a la derecha */
+.cab-der { display: flex; align-items: center; gap: 8px; }
+.btn-carrito { position: relative; background: rgba(255,255,255,.15); border: none; color: #fff; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.btn-carrito .svg-i { width: 22px; height: 22px; vertical-align: middle; }
+.btn-carrito:active { transform: scale(.94); }
+.insignia-c { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: #f97316; color: #fff; font-size: .68rem; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid var(--primary); }
+.btn-carrito.salto { animation: salto .35s ease; }
+@keyframes salto { 40% { transform: scale(1.18); } }
+body { padding-bottom: 80px; }
+
+/* anuncios deslizantes */
+.anuncios { margin: 12px 0 0; }
+.anuncios-pista { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding: 0 16px; }
+.anuncios-pista::-webkit-scrollbar { display: none; }
+.anuncio { flex: 0 0 100%; scroll-snap-align: center; border-radius: 16px; padding: 16px; min-height: 118px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: none; text-align: left; position: relative; overflow: hidden; }
+.anuncio.sin-enlace { cursor: default; }
+.anuncio-txt { min-width: 0; flex: 1; }
+.anuncio-txt b { display: block; font-size: 1.08rem; line-height: 1.2; margin-bottom: 4px; }
+.anuncio-txt span { display: block; font-size: .84rem; opacity: .95; line-height: 1.3; }
+.anuncio-ir { display: inline-flex !important; align-items: center; gap: 4px; margin-top: 8px; background: rgba(255,255,255,.22); padding: 4px 10px; border-radius: 14px; font-size: .74rem !important; font-weight: 700; }
+.anuncio-img { width: 84px; height: 84px; border-radius: 14px; background: rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.anuncio-img img { width: 100%; height: 100%; object-fit: cover; }
+.anuncio-img .svg-i { width: 38px; height: 38px; }
+.c-verde { background: linear-gradient(135deg, #16a34a, #0d9488); }
+.c-azul { background: linear-gradient(135deg, #2563eb, #0891b2); }
+.c-naranja { background: linear-gradient(135deg, #f97316, #dc2626); }
+.c-morado { background: linear-gradient(135deg, #7c3aed, #db2777); }
+.c-oscuro { background: linear-gradient(135deg, #1e293b, #475569); }
+.puntos { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.puntos i { width: 6px; height: 6px; border-radius: 3px; background: var(--border); transition: all .25s; }
+.puntos i.on { width: 18px; background: var(--accent); }
+
+/* hoja del carrito con pestañas, detalle de producto, regalos */
+.pestanas { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+.pestanas button { flex: 1; border: none; background: none; padding: 8px 6px; border-radius: 9px; font-weight: 700; font-size: .84rem; color: var(--muted); }
+.pestanas button.on { background: var(--card); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.det-prod { text-align: center; }
+.det-prod .foto { width: 100%; max-width: 260px; height: 200px; margin: 6px auto 12px; border-radius: 16px; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.det-prod .foto img { width: 100%; height: 100%; object-fit: cover; }
+.det-prod .foto .svg-i { width: 64px; height: 64px; stroke-width: 1.4; color: var(--muted); }
+.det-prod h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.det-prod .precio { font-size: 1.2rem; margin: 6px 0 14px; }
+.regalo-aviso { margin-top: 8px; padding: 10px; border-radius: 10px; background: var(--accent-light); color: var(--accent-2); font-size: .85rem; font-weight: 700; }
+.opcion-entrega { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 8px; width: 100%; background: var(--card); color: var(--text); text-align: left; }
+.opcion-entrega.on { border-color: var(--accent); background: var(--accent-light); }
+.opcion-entrega .svg-i { width: 22px; height: 22px; margin-top: 2px; }
+.opcion-entrega small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }

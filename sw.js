@@ -4,7 +4,7 @@
 //  - Firestore/Auth NO pasan por aquí: su propio caché guarda los datos.
 // IMPORTANTE: solo borra copias que empiecen por "t3m-" para no tocar las del gestor Punto 3 M.
 // Al cambiar archivos de la app, sube VERSION.
-const VERSION = 't3m-v7';
+const VERSION = 't3m-v8';
 const ARCHIVOS = ['./', 'index.html', 'app.js', 'estilos.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 const CDN_URLS = [
   'https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js',
@@ -90,7 +90,7 @@ self.addEventListener('push', (e) => {
   try {
     d = e.data ? e.data.json() : {};
   } catch (err) {}
-  const titulo = d.titulo || '🆕 Pedido nuevo';
+  const titulo = d.titulo || 'Pedido nuevo';
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((lista) => {
       // Si la app está a la vista, ella misma ya avisa con sonido: no duplicar.

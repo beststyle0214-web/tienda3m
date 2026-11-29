@@ -16,7 +16,10 @@
   <header>
     <div class="cab-fila">
       <div class="marca"><h1 id="marca-nombre">🛒 Punto 3 M</h1><span class="estado" id="estado-tienda">●</span></div>
-      <span class="tasa" id="tasa"></span>
+      <div class="cab-der">
+        <span class="tasa" id="tasa"></span>
+        <button class="btn-carrito" id="btn-carrito" data-a="carrito" aria-label="Ver carrito">🛒<span class="insignia-c oculto" id="carrito-cant">0</span></button>
+      </div>
     </div>
     <input class="buscador" id="buscar" type="search" placeholder="Buscar productos, bebidas, aseo…" autocomplete="off">
   </header>
@@ -24,6 +27,7 @@
 
   <main>
     <section id="v-tienda" class="vista activa">
+      <div class="anuncios oculto" id="anuncios"></div>
       <div class="categorias" id="categorias"></div>
       <div class="fidelidad" id="fidelidad"></div>
       <div class="rejilla" id="rejilla"></div>
@@ -45,10 +49,6 @@
     <section id="v-opciones" class="vista"></section>
     <section id="v-dueno" class="vista"></section>
   </main>
-
-  <div class="barra-carrito oculto" id="barra-carrito" data-a="carrito">
-    <span>🛍️ Ver carrito (<span id="barra-cant">0</span>)</span><span id="barra-total"></span>
-  </div>
 
   <nav class="nav" id="nav">
     <button class="activa" data-a="nav" data-v="tienda"><span class="ico">🏪</span>Tienda</button>
