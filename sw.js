@@ -4,7 +4,7 @@
 //  - Firestore/Auth NO pasan por aquí: su propio caché guarda los datos.
 // IMPORTANTE: solo borra copias que empiecen por "t3m-" para no tocar las del gestor Punto 3 M.
 // Al cambiar archivos de la app, sube VERSION.
-const VERSION = 't3m-v12';
+const VERSION = 't3m-v13';
 const ARCHIVOS = ['./', 'index.html', 'app.js', 'estilos.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 const CDN_URLS = [
   'https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js',
@@ -37,6 +37,9 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // La página de descarga y el APK pasan directo (no se guardan en la caché de la app).
+  if (url.origin === self.location.origin && (/\.apk$/i.test(url.pathname) || /descargar\.html$/i.test(url.pathname))) return;
 
   if (url.origin === self.location.origin) {
     e.respondWith(

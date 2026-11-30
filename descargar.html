@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b4a3c">
+<title>Descarga Tienda 3M</title>
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0f5646,#052a21);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.caja{width:100%;max-width:420px;text-align:center}
+.logo{width:110px;height:110px;border-radius:26px;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+h1{margin:14px 0 4px;font-size:1.7rem}
+.sub{opacity:.85;margin:0 0 22px}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;border:none;font-size:1.1rem;font-weight:800;text-decoration:none;margin-bottom:12px}
+.btn.dorado{background:linear-gradient(135deg,#f3d27a,#d6a93a);color:#3a2a00}
+.btn.claro{background:rgba(255,255,255,.14);color:#fff}
+.pasos{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;text-align:left;margin:18px 0;font-size:.93rem;line-height:1.55}
+.pasos b{color:#f3d27a}
+.pasos ol{margin:6px 0 0;padding-left:20px}
+.aviso{display:none;background:#fff3cd;color:#5c4400;border-radius:12px;padding:12px;margin-bottom:14px;text-align:left;font-size:.9rem}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<div class="caja">
+  <img class="logo" src="icon-512.png" alt="Tienda 3M">
+  <h1>Tienda 3M</h1>
+  <p class="sub">Pide desde tu teléfono: ofertas, rifa y tarjeta de cliente frecuente.</p>
+
+  <div class="aviso" id="aviso-iphone"><b>Tienes un iPhone.</b> El archivo de descarga es solo para Android. Abre la tienda con el botón de abajo, toca el botón Compartir y elige "Añadir a pantalla de inicio".</div>
+
+  <a class="btn dorado" id="btn-apk" href="Tienda3M.apk" download="Tienda3M.apk">Descargar la app (Android)</a>
+  <a class="btn claro" href="index.html">Abrir la tienda sin instalar</a>
+
+  <div class="pasos">
+    <b>Cómo instalarla:</b>
+    <ol>
+      <li>Toca <b>Descargar la app</b> y espera a que termine.</li>
+      <li>Abre el archivo <b>Tienda3M.apk</b> (en las notificaciones o en Descargas).</li>
+      <li>Si el teléfono pregunta, toca <b>Ajustes</b> y activa <b>Permitir desde esta fuente</b>. Luego vuelve y toca <b>Instalar</b>.</li>
+      <li>Abre <b>Tienda 3M</b> desde tu pantalla de inicio y crea tu cuenta.</li>
+    </ol>
+  </div>
+  <small>Si Android te avisa que el archivo puede ser dañino, es normal con apps que no vienen de Play Store. Toca "Descargar de todos modos".</small>
+</div>
+<script>
+if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+  document.getElementById('aviso-iphone').style.display = 'block';
+  document.getElementById('btn-apk').style.display = 'none';
+}
+</script>
+</body>
+</html>
